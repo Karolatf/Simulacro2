@@ -3,6 +3,7 @@ const prompt = promptSync();
 
 //Funciones importadas
 import { procesarSolicitudes } from "./modulos/ejercicio1.js";
+import {verificarPrestamoBiblioteca} from "./modulos/ejercicio2.js";
 
 //Menu para que el usuario elija el ejercicio
 function mostrarMenu() {
@@ -42,6 +43,56 @@ function ejecutarEjercicio1() {
   console.log("\nFin del ejercicio 1.");
   prompt("Presione ENTER para volver al menú...");
 }
+
+//Ejercicio 2:
+function ejecutarEjercicio2() {
+  console.clear();
+  console.log("Sistema de biblioteca");
+
+  const nombreUsuario = prompt("Ingrese su nombre de usuario:");
+  const libroSolicitado = prompt("Ingrese el título del libro que desea pedir:");
+
+  const historialLectura = prompt(
+    "Ingrese los títulos de los libros que ha leído (separados por comas):"
+  )
+    .split(",")
+    .map(libro => libro.trim());
+
+  const estadoUsuario = prompt("Ingrese el estado de su usuario (activo/suspendido):");
+
+  console.log("Ingrese el inventario o escriba 'fin' para terminar:");
+
+  let inventario = {};
+
+  while (true) {
+    const titulo = prompt("Título del libro:");
+    if (titulo.toLowerCase() === "fin") break;
+
+    const cantidad = Number(prompt("Cantidad de copias disponibles:"));
+
+    if (isNaN(cantidad) || cantidad < 0) {
+      console.log("Cantidad inválida");
+      continue;
+    }
+
+    inventario[titulo] = cantidad;
+  }
+
+  verificarPrestamoBiblioteca(
+    nombreUsuario,
+    libroSolicitado,
+    historialLectura,
+    inventario,
+    estadoUsuario
+  );
+
+  console.log("Fin del ejercicio 2");
+  prompt("Presione ENTER para volver al menú...");
+}
+
+ejecutarEjercicio2();
+
+//Ejercicio 3:
 
 
 //  EJECUCIÓN DEL MENÚ: 
