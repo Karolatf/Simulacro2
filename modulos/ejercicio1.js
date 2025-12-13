@@ -66,3 +66,4 @@ export function procesarSolicitudes(solicitudes) {
 
   console.log("\n La solicitud que debe atenderse primero es:", validas[0].nombre);
 }
+

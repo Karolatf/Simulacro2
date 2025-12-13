@@ -4,6 +4,7 @@ const prompt = promptSync();
 //Funciones importadas
 import { procesarSolicitudes } from "./modulos/ejercicio1.js";
 import {verificarPrestamoBiblioteca} from "./modulos/ejercicio2.js";
+import { analizarRendimiento } from "./modulos/ejercicio3.js";
 
 //Menu para que el usuario elija el ejercicio
 function mostrarMenu() {
@@ -13,6 +14,32 @@ function mostrarMenu() {
   console.log("3. Análisis de rendimiento");
   console.log("4. Salir");
   return prompt("Seleccione una opción: ");
+}
+//  EJECUCIÓN DEL MENÚ: 
+let salir = false;
+
+while (!salir) {
+  console.clear();
+  const opcion = mostrarMenu();
+
+  switch (opcion) {
+    case "1":
+      ejecutarEjercicio1();
+      break;
+    case "2":
+      ejecutarEjercicio2();
+      break;
+    case "3":
+      ejecutarEjercicio3();
+      break;
+    case "4":
+      salir = true;
+      console.log("\nPrograma finalizado.");
+      break;
+    default:
+      console.log("\nOpción no válida.");
+      prompt("Presione ENTER para continuar...");
+  }
 }
 
 //Ejercicio 1: 
@@ -93,31 +120,23 @@ function ejecutarEjercicio2() {
 ejecutarEjercicio2();
 
 //Ejercicio 3:
-
-
-//  EJECUCIÓN DEL MENÚ: 
-let salir = false;
-
-while (!salir) {
+function ejecutarEjercicio3() {
   console.clear();
-  const opcion = mostrarMenu();
+  console.log("ANÁLISIS DE RENDIMIENTO\n");
 
-  switch (opcion) {
-    case "1":
-      ejecutarEjercicio1();
-      break;
-    case "2":
-      ejecutarEjercicio2();
-      break;
-    case "3":
-      ejecutarEjercicio3();
-      break;
-    case "4":
-      salir = true;
-      console.log("\nPrograma finalizado.");
-      break;
-    default:
-      console.log("\nOpción no válida.");
-      prompt("Presione ENTER para continuar...");
+  const cantidad = prompt("¿Cuántos empleados desea evaluar?: ");
+  const horasMinimas = prompt("Horas mínimas productivas: ");
+
+ let horas = [];
+  console.log("\nIngrese las horas trabajadas:");
+  for (let i = 0; i < Number(cantidad); i++) {
+    const h = prompt(`Empleado ${i + 1}: `);
+    horas.push(h);
   }
+
+  analizarRendimiento(cantidad, horas, horasMinimas);
+
+  console.log("\nFin del ejercicio 3.");
+  prompt("Presione ENTER para volver al menú...");
 }
+
